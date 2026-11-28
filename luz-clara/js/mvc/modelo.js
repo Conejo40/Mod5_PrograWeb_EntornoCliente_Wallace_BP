@@ -1,4 +1,4 @@
-/* modelo.js - Modelo: Los datos de las reservas y sus reglas */
+// modelo.js - MODELO: Los datos de las reservas y sus reglas
 class Reseva {
   //CLASE CON SU NOMBRE
   constructor(cliente, servicio, precio) {
