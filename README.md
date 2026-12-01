@@ -119,7 +119,7 @@ Mod5_PrograWeb_EntornoCliente-Nombre/
             <td align="center">S07</td>
             <td>Repeticiones, vectores y matrices</td>
             <td align="left">(En esta sesion aprendí a como usar los bucles <strong> for, while, do while, for of </strong>, ademas vimmos los vectores (arreglos), matrices y objetos a medias. <strong>Nota: Es casi lo mismo que en C, a excepcion de los objetos que es nuevo.</strong>)</td>
-            <td align="center"><a href="UA1/S07/Evidencias/S07_autonoma_semana.png" target="_blank" rel="noopener">Ver</a></td>
+            <td align="center"><a href="UA1/S07/Evidencias/S07_autonoma_semana.png" target="_blank" rel="noopener">Ver</a><br></td>
             <td align="center"><a href="UA1/S07/Evidencias/S07_autonoma_grupos.png" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
@@ -595,6 +595,35 @@ Archivos: [horario/js/horarios.js](UA1/S03/horario/js/horarios.js) · [luz-clara
 | Recorro un vector con for y con for...of.           | Sí |        |
 | Leo una matriz con [fila][columna].                 | Sí |        |
 | Leo los datos de un vector de objetos con el punto. | Sí |        |
+
+</details>
+
+<details>
+<summary>▼<b>Clase 08 · 24/11/2026 · Funciones</b></summary>
+
+**¿Qué muestra?** (prediga y luego compruebe en la consola)
+
+| # |                         Código                         | Mi predicción | Comprobado |
+|---|--------------------------------------------------------|---------------|------------|
+| 1 | `let a = 1; function f() { let a = 2; return a; } f()` |               |            |
+| 2 | `(después de lo anterior) a`                           |               |            |
+| 3 | `function g() { let b = 5; } g(); b`                   |               |            |
+| 4 | `const doble = (n) => n * 2; doble(4)`                 |               |            |
+| 5 | `[1, 2, 3].map((n) => n * 10).join(", ")`              |               |            |
+| 6 | `[5, 8, 2].filter((n) => n > 4).length`                |               |            |
+| 7 | `const s = (x, y) => x + y; s(2)`                      |               |            |
+
+**Autoevaluación**
+
+|                    Indicador                   | Sí | Aún no |
+|------------------------------------------------|----|--------|
+| Declaro una función y la llamo con argumentos. |    |        |
+| Uso return y entiendo qué pasa si falta.       |    |        |
+| Escribo una función flecha.                    |    |        |
+| Valido los parámetros antes de calcular.       |    |        |
+| Distingo una variable global de una local.     |    |        |
+| Uso forEach, map y filter con un callback.     |    |        |
+| Reconozco un closure y predigo su salida.      |    |        |
 
 </details>
 
