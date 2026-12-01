@@ -76,55 +76,56 @@ Mod5_PrograWeb_EntornoCliente-Nombre/
             <td align="left">(En esta sesion hice un dignostico y un cuadro comparativo, donde investigue la teoria
             de C, javaScript y TypeScript.)</td>
             <td align="center"><a href="UA1/S01/" target="_blank" rel="noopener">Ver</a></td>
-            <td align="center"><a href="UA1/S01/Evidencias" target="_blank" rel="noopener">Ver</a></td>
+            <td align="center"><a href="UA1/S01/Evidencias/" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S02</td>
             <td>Entorno de trabajo, MVC y JavaScript</td>
             <td align="left">(En esta sesion aprendí a usar JavaScript desde el navegador, como linkearlo al html y <strong> aprendí a diferenciar entre un error de sintaxis y un error de semantica. </strong>) </td>
             <td align="center"><a href="UA1/S02/" target="_blank" rel="noopener">Ver</a></td>
-            <td align="center"><a href="UA1/S02/Evidencias" target="_blank" rel="noopener">Ver</a></td>
+            <td align="center"><a href="UA1/S02/Evidencias/" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S03</td>
             <td>Entorno en el laboratorio y mi primer script</td>
             <td align="left">(En esta sesion hice mi primer script y arendí las formas de usarlo, tambien el uso del defer, las reglas básicas de escritura en JavaScript, las secuencias de escape y seguimos practicando a como identificar los errores desde la consola.)</td>
             <td align="center"><a href="UA1/S03/" target="_blank" rel="noopener">Ver</a></td>
-            <td align="center"><a href="UA1/S03/Evidencias" target="_blank" rel="noopener">Ver</a></td>
+            <td align="center"><a href="UA1/S03/Evidencias/" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S04</td>
             <td>Variables, constantes, tipos y operadores</td>
             <td align="left">(Aprendí a usar variables (let) y constantes (const), los signos de operacion, los tipos de datos con typeof, algunos signos de comparacion y apedir datos con prompt (siempre devuelve un dato de tipo string).)</td>
             <td align="center"><a href="UA1/S04/" target="_blank" rel="noopener">Ver</a></td>
-            <td align="center"><a href="UA1/S04/Evidencias" target="_blank" rel="noopener">Ver</a></td>
+            <td align="center"><a href="UA1/S04/Evidencias/" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S05</td>
             <td>Números, textos, fechas y conversión de datos</td>
             <td align="left">(Aprendí a usar math, métodos de cadenas y plantillas, a usar fechas con Date, a usar el formato de miles y colones con Intl y las conversiones de datos.)</td>
             <td align="center"><a href="UA1/S05/" target="_blank" rel="noopener">Ver</a></td>
-            <td align="center"><a href="UA1/S05/Evidencias" target="_blank" rel="noopener">Ver</a></td>
+            <td align="center"><a href="UA1/S05/Evidencias/" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S06</td>
             <td>Decisiones y depuración en el navegador</td>
             <td align="left">(En esta sesion vimos y aprendi a usar los condicionales (if, else if y if), el switch case, el operador terneario (?); sl uso del break en un switch, la depuracion en el navegador y el <strong> try catch y finally para que el programa continue aun habiendo un error. </strong>)</td>
             <td align="center"><a href="UA1/S06/" target="_blank" rel="noopener">Ver</a></td>
-            <td align="center"><a href="UA1/S06/Evidencias" target="_blank" rel="noopener">Ver</a></td>
+            <td align="center"><a href="UA1/S06/Evidencias/" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S07</td>
             <td>Repeticiones, vectores y matrices</td>
             <td align="left">(En esta sesion aprendí a como usar los bucles <strong> for, while, do while, for of </strong>, ademas vimmos los vectores (arreglos), matrices y objetos a medias. <strong>Nota: Es casi lo mismo que en C, a excepcion de los objetos que es nuevo.</strong>)</td>
-            <td align="center"><a href="UA1/S07/Evidencias" target="_blank" rel="noopener">Ver</a><br></td>
+            <td align="center"><a href="UA1/S07/" target="_blank" rel="noopener">Ver</a></td>
+            <td align="center"><a href="UA1/S07/Evidencias/" target="_blank" rel="noopener">Ver</a><br></td>
         </tr>
         <tr>
             <td align="center">S08</td>
             <td>Funciones</td>
             <td align="left">(En esta sesion aprendí a como declarar y llamar funciones según sus parametros y returns y sus 3 formas de escribirlas, validarlas y a direnciar variables locales de globales. Lo más importante para mí son las funciones flechas (forEach, map, filter) ya que las flechas funcionan como return y los callbacks que son funciones que se pasan como parametros de otras.)</td>
             <td align="center"><a href="UA1/S08/" target="_blank" rel="noopener">Ver</a></td>
-            <td align="center"><a href="UA1/S08/" target="_blank" rel="noopener">Ver</a></td>
+            <td align="center"><a href="UA1/S08/Evidencias/" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S09</td>
