@@ -76,58 +76,55 @@ Mod5_PrograWeb_EntornoCliente-Nombre/
             <td align="left">(En esta sesion hice un dignostico y un cuadro comparativo, donde investigue la teoria
             de C, javaScript y TypeScript.)</td>
             <td align="center"><a href="UA1/S01/" target="_blank" rel="noopener">Ver</a></td>
-            <td align="center"><a href="UA1/S01/Evidencias/S01.png" target="_blank" rel="noopener">Ver</a></td>
+            <td align="center"><a href="UA1/S01/Evidencias" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S02</td>
             <td>Entorno de trabajo, MVC y JavaScript</td>
             <td align="left">(En esta sesion aprendí a usar JavaScript desde el navegador, como linkearlo al html y <strong> aprendí a diferenciar entre un error de sintaxis y un error de semantica. </strong>) </td>
             <td align="center"><a href="UA1/S02/" target="_blank" rel="noopener">Ver</a></td>
-            <td align="center"><a href="UA1/S02/Evidencias/S02.png" target="_blank" rel="noopener">Ver</a></td>
+            <td align="center"><a href="UA1/S02/Evidencias" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S03</td>
             <td>Entorno en el laboratorio y mi primer script</td>
             <td align="left">(En esta sesion hice mi primer script y arendí las formas de usarlo, tambien el uso del defer, las reglas básicas de escritura en JavaScript, las secuencias de escape y seguimos practicando a como identificar los errores desde la consola.)</td>
             <td align="center"><a href="UA1/S03/" target="_blank" rel="noopener">Ver</a></td>
-            <td align="center"><a href="UA1/S03/Evidencias/S03.png" target="_blank" rel="noopener">Ver</a></td>
+            <td align="center"><a href="UA1/S03/Evidencias" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S04</td>
             <td>Variables, constantes, tipos y operadores</td>
             <td align="left">(Aprendí a usar variables (let) y constantes (const), los signos de operacion, los tipos de datos con typeof, algunos signos de comparacion y apedir datos con prompt (siempre devuelve un dato de tipo string).)</td>
             <td align="center"><a href="UA1/S04/" target="_blank" rel="noopener">Ver</a></td>
-            <td align="center"><a href="UA1/S04/Evidencias/S04.png" target="_blank" rel="noopener">Ver</a></td>
+            <td align="center"><a href="UA1/S04/Evidencias" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S05</td>
             <td>Números, textos, fechas y conversión de datos</td>
             <td align="left">(Aprendí a usar math, métodos de cadenas y plantillas, a usar fechas con Date, a usar el formato de miles y colones con Intl y las conversiones de datos.)</td>
             <td align="center"><a href="UA1/S05/" target="_blank" rel="noopener">Ver</a></td>
-            <td align="center"><a href="UA1/S05/Evidencias/S05.png" target="_blank" rel="noopener">Ver</a></td>
+            <td align="center"><a href="UA1/S05/Evidencias" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S06</td>
             <td>Decisiones y depuración en el navegador</td>
             <td align="left">(En esta sesion vimos y aprendi a usar los condicionales (if, else if y if), el switch case, el operador terneario (?); sl uso del break en un switch, la depuracion en el navegador y el <strong> try catch y finally para que el programa continue aun habiendo un error. </strong>)</td>
             <td align="center"><a href="UA1/S06/" target="_blank" rel="noopener">Ver</a></td>
-            <td align="center"><a href="UA1/S06/Evidencias/S06_autonoma_casa-tomillo.png" target="_blank" rel="noopener">Ver</a><br></td>
-            <td align="center"><a href="UA1/S06/Evidencias/S06_autonoma_horario.png" target="_blank" rel="noopener">Ver</a><br></td>
-            <td align="center"><a href="UA1/S06/Evidencias/S06_autonoma_depurar.png" target="_blank" rel="noopener">Ver</a></td>
+            <td align="center"><a href="UA1/S06/Evidencias" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S07</td>
             <td>Repeticiones, vectores y matrices</td>
             <td align="left">(En esta sesion aprendí a como usar los bucles <strong> for, while, do while, for of </strong>, ademas vimmos los vectores (arreglos), matrices y objetos a medias. <strong>Nota: Es casi lo mismo que en C, a excepcion de los objetos que es nuevo.</strong>)</td>
-            <td align="center"><a href="UA1/S07/Evidencias/S07_autonoma_semana.png" target="_blank" rel="noopener">Ver</a><br></td>
-            <td align="center"><a href="UA1/S07/Evidencias/S07_autonoma_grupos.png" target="_blank" rel="noopener">Ver</a></td>
+            <td align="center"><a href="UA1/S07/Evidencias" target="_blank" rel="noopener">Ver</a><br></td>
         </tr>
         <tr>
             <td align="center">S08</td>
             <td>Funciones</td>
-            <td align="left">(Completar al terminar la sesión)</td>
+            <td align="left">(En esta sesion aprendí a como declarar y llamar funciones según sus parametros y returns y sus 3 formas de escribirlas, validarlas y a direnciar variables locales de globales. Lo más importante para mí son las funciones flechas (forEach, map, filter) ya que las flechas funcionan como return y los callbacks que son funciones que se pasan como parametros de otras.)</td>
             <td align="center"><a href="UA1/S08/" target="_blank" rel="noopener">Ver</a></td>
-            <td align="center"><a href="UA1/S08/capturas/" target="_blank" rel="noopener">Ver</a></td>
+            <td align="center"><a href="UA1/S08/" target="_blank" rel="noopener">Ver</a></td>
         </tr>
         <tr>
             <td align="center">S09</td>
@@ -603,27 +600,27 @@ Archivos: [horario/js/horarios.js](UA1/S03/horario/js/horarios.js) · [luz-clara
 
 **¿Qué muestra?** (prediga y luego compruebe en la consola)
 
-| # |                         Código                         | Mi predicción | Comprobado |
-|---|--------------------------------------------------------|---------------|------------|
-| 1 | `let a = 1; function f() { let a = 2; return a; } f()` |               |            |
-| 2 | `(después de lo anterior) a`                           |               |            |
-| 3 | `function g() { let b = 5; } g(); b`                   |               |            |
-| 4 | `const doble = (n) => n * 2; doble(4)`                 |               |            |
-| 5 | `[1, 2, 3].map((n) => n * 10).join(", ")`              |               |            |
-| 6 | `[5, 8, 2].filter((n) => n > 4).length`                |               |            |
-| 7 | `const s = (x, y) => x + y; s(2)`                      |               |            |
+| # |                         Código                         | Mi predicción |   Comprobado   |
+|---|--------------------------------------------------------|---------------|----------------|
+| 1 | `let a = 1; function f() { let a = 2; return a; } f()` | 2             | 2              |
+| 2 | `(después de lo anterior) a`                           | 1             | 1              |
+| 3 | `function g() { let b = 5; } g(); b`                   | ReferenceError| ReferenceError:|
+| 4 | `const doble = (n) => n * 2; doble(4)`                 | 8             | 8              |
+| 5 | `[1, 2, 3].map((n) => n * 10).join(", ")`              | "10, 20, 30"  | "10, 20, 30"   |
+| 6 | `[5, 8, 2].filter((n) => n > 4).length`                | 2             | 2              |
+| 7 | `const s = (x, y) => x + y; s(2)`                      | NaN           | NaN            |
 
 **Autoevaluación**
 
 |                    Indicador                   | Sí | Aún no |
 |------------------------------------------------|----|--------|
-| Declaro una función y la llamo con argumentos. |    |        |
-| Uso return y entiendo qué pasa si falta.       |    |        |
-| Escribo una función flecha.                    |    |        |
-| Valido los parámetros antes de calcular.       |    |        |
-| Distingo una variable global de una local.     |    |        |
-| Uso forEach, map y filter con un callback.     |    |        |
-| Reconozco un closure y predigo su salida.      |    |        |
+| Declaro una función y la llamo con argumentos. | Sí |        |
+| Uso return y entiendo qué pasa si falta.       | Sí |        |
+| Escribo una función flecha.                    | Sí |        |
+| Valido los parámetros antes de calcular.       | Sí |        |
+| Distingo una variable global de una local.     | Sí |        |
+| Uso forEach, map y filter con un callback.     | Sí |        |
+| Reconozco un closure y predigo su salida.      | Sí |        |
 
 </details>
 
