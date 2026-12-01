@@ -1,1 +1,0 @@
-return formato.toLocaleString("es-CR");

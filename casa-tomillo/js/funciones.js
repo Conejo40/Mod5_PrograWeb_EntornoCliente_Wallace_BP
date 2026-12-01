@@ -1,9 +1,9 @@
 /* Ejercicio 1 · Funciones para cotizar */
 
 /* Funcion para formato en colones */
-function enColones(formato) {
+function enColones(monto) {
   /* el formato en colones me devuelve el texto */
-  return formato.toLocaleString("es-CR");
+  return monto.toLocaleString("es-CR");
 }
 
 /* Funcion con flechas para sumar */
