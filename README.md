@@ -130,9 +130,9 @@ Mod5_PrograWeb_EntornoCliente-Nombre/
         <tr>
             <td align="center">S09</td>
             <td>Objetos y clases + integración MVC · Introducción al DOM</td>
-            <td align="left">(Completar al terminar la sesión)</td>
+            <td align="left">(En esta sesion vimos porque es mejor utilizar los nuevos metodos que aprendimos a como o haciamos antes (paso a paso), en pocas palabras simplifican mucho el codigo; vimos en profundidad los objetos y por primera vez las clases (molde de muchos objetos), que es un metodo que practicamente es una funcion dentro de un objeto o clase y por ultimo un poco de MVC (Modelo, vista y controlador), imagen importante en las evidencias de la sesion <a href="UA1/S09/Evidencias/MVC.png"></a><a href="UA1/S09/Evidencias/MVC_recorrido.png"></a>)</td>
             <td align="center"><a href="UA1/S09/" target="_blank" rel="noopener">Ver</a></td>
-            <td align="center"><a href="UA1/S09/capturas/" target="_blank" rel="noopener">Ver</a></td>
+            <td align="center"><a href="UA1/S09/Evidencias/" target="_blank" rel="noopener">Ver</a></td>
         </tr>
     </tbody>
 </table>
@@ -622,6 +622,45 @@ Archivos: [horario/js/horarios.js](UA1/S03/horario/js/horarios.js) · [luz-clara
 | Distingo una variable global de una local.     | Sí |        |
 | Uso forEach, map y filter con un callback.     | Sí |        |
 | Reconozco un closure y predigo su salida.      | Sí |        |
+
+</details>
+
+<details>
+<summary>▼<b>Clase 09 · 25/11/2026 · Repaso guiado, objetos y clases</b></summary>
+
+**Problema → ventaja** (complete con sus palabras)
+
+|    Herramienta    | ¿Qué problema resuelve? | ¿Qué ventaja trae? |
+|-------------------|-------------------------|--------------------|
+| Vector            |                         |                    |
+| Vector de objetos |                         |                    |
+| Función           |                         |                    |
+| forEach           |                         |                    |
+| map               |                         |                    |
+| filter            |                         |                    |
+| Clase             |                         |                    |
+
+**¿Qué muestra?** (prediga y luego compruebe en la consola)
+
+| # | Código | Mi predicción | Comprobado |
+|---|----------------------------------------------------------------------------------------------|---|---|
+| 1 | `[3, 8, 1].map((n) => n * 2)`                                                                |   |   |
+| 2 | `[3, 8, 1].filter((n) => n > 2)`                                                             |   |   |
+| 3 | `const r = [3, 8, 1].forEach((n) => n * 2); r`                                               |   |   |
+| 4 | `[3, 8, 1].filter((n) => n > 5).map((n) => n + 1)`                                           |   |   |
+| 5 | `class A { constructor(n) { this.n = n; } doble() { return this.n * 2; } } new A(4).doble()` |   |   |
+| 6 | `const o = { n: 1 }; o.m`                                                                    |   |   |
+
+**Autoevaluación**
+
+|                                 Indicador                                 | Sí | Aún no |
+|---------------------------------------------------------------------------|----|--------|
+| Explico por qué usar un vector de objetos en lugar de vectores paralelos. |    |        |
+| Elijo entre for, for...of y forEach y explico por qué.                    |    |        |
+| Reescribo un for + push con map y un for + if + push con filter.          |    |        |
+| Creo un objeto con propiedades y un método.                               |    |        |
+| Declaro una clase con constructor y la uso con new.                       |    |        |
+| Explico qué hace el modelo, la vista y el controlador.                    |    |        |
 
 </details>
 
