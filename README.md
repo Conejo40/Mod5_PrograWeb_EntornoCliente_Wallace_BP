@@ -630,15 +630,15 @@ Archivos: [horario/js/horarios.js](UA1/S03/horario/js/horarios.js) · [luz-clara
 
 **Problema → ventaja** (complete con sus palabras)
 
-|    Herramienta    | ¿Qué problema resuelve? | ¿Qué ventaja trae? |
-|-------------------|-------------------------|--------------------|
-| Vector            |                         |                    |
-| Vector de objetos |                         |                    |
-| Función           |                         |                    |
-| forEach           |                         |                    |
-| map               |                         |                    |
-| filter            |                         |                    |
-| Clase             |                         |                    |
+|    Herramienta    |             ¿Qué problema resuelve?          |             ¿Qué ventaja trae?            |
+|-------------------|----------------------------------------------|-------------------------------------------|
+| Vector            | crear varias variables                       | guardar multiples datos en solo 1 variable|
+| Vector de objetos | errores que al modificar matrices            | mas facil de usar y con menos fallos      |
+| Función           | tener que repetir los procesos               | se puede repetir las veces que quiera     |
+| forEach           | recorrer areglos mas facil                   | proceso mas secillo y compacto de hacer   |
+| map               | crear y hacer operaciones en el vector       | operaciones matematicas en un vector      |
+| filter            | filtar datos de un vector a otro             | filtrar datos de un vector                |
+| Clase             | el problema de tener que crear varios objetos| crear objetos mas facil y rapido          |
 
 **¿Qué muestra?** (prediga y luego compruebe en la consola)
 
@@ -655,12 +655,12 @@ Archivos: [horario/js/horarios.js](UA1/S03/horario/js/horarios.js) · [luz-clara
 
 |                                 Indicador                                 | Sí | Aún no |
 |---------------------------------------------------------------------------|----|--------|
-| Explico por qué usar un vector de objetos en lugar de vectores paralelos. |    |        |
-| Elijo entre for, for...of y forEach y explico por qué.                    |    |        |
-| Reescribo un for + push con map y un for + if + push con filter.          |    |        |
-| Creo un objeto con propiedades y un método.                               |    |        |
-| Declaro una clase con constructor y la uso con new.                       |    |        |
-| Explico qué hace el modelo, la vista y el controlador.                    |    |        |
+| Explico por qué usar un vector de objetos en lugar de vectores paralelos. | Sí |        |
+| Elijo entre for, for...of y forEach y explico por qué.                    | Sí |        |
+| Reescribo un for + push con map y un for + if + push con filter.          | Sí |        |
+| Creo un objeto con propiedades y un método.                               | Sí |        |
+| Declaro una clase con constructor y la uso con new.                       | Sí |        |
+| Explico qué hace el modelo, la vista y el controlador.                    | Sí |        |
 
 </details>
 
