@@ -643,13 +643,13 @@ Archivos: [horario/js/horarios.js](UA1/S03/horario/js/horarios.js) · [luz-clara
 **¿Qué muestra?** (prediga y luego compruebe en la consola)
 
 | # | Código | Mi predicción | Comprobado |
-|---|----------------------------------------------------------------------------------------------|---|---|
-| 1 | `[3, 8, 1].map((n) => n * 2)`                                                                |   |   |
-| 2 | `[3, 8, 1].filter((n) => n > 2)`                                                             |   |   |
-| 3 | `const r = [3, 8, 1].forEach((n) => n * 2); r`                                               |   |   |
-| 4 | `[3, 8, 1].filter((n) => n > 5).map((n) => n + 1)`                                           |   |   |
-| 5 | `class A { constructor(n) { this.n = n; } doble() { return this.n * 2; } } new A(4).doble()` |   |   |
-| 6 | `const o = { n: 1 }; o.m`                                                                    |   |   |
+|---|----------------------------------------------------------------------------------------------|---------|----|
+| 1 | `[3, 8, 1].map((n) => n * 2)`                                                                |[6,16,2] | ✔ |
+| 2 | `[3, 8, 1].filter((n) => n > 2)`                                                             |[3,8]    | ✔ |
+| 3 | `const r = [3, 8, 1].forEach((n) => n * 2); r`                                               |undefined| ✔ |
+| 4 | `[3, 8, 1].filter((n) => n > 5).map((n) => n + 1)`                                           |[9]      | ✔ |
+| 5 | `class A { constructor(n) { this.n = n; } doble() { return this.n * 2; } } new A(4).doble()` |8        | ✔ |
+| 6 | `const o = { n: 1 }; o.m`                                                                    |undefined| ✔ |
 
 **Autoevaluación**
 
