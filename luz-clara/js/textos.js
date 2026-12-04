@@ -1,9 +1,8 @@
-/* metodos.js -Metodos de las cadenas y plantillas */
-
-const escrito = "  retrato familiar  ";               /* Con espacios de mas */
-const servicio = escrito.trim();                      /* Metodo para eliminar espacios */
-console.log(escrito.length, servicio.length);         /* Muestra la cantidad de letras */
-console.log(servicio.toUpperCase());                  /* Muestra todo en mayus */
-console.log(servicio.includes("familiar"));           /* Contiene X palabra */
-console.log(servicio.slice(0, 7));                    /* Muestra de la letra 0 hasta la 6 */
-console.log(`Servicio: ${servicio}`);                 /* Plantillas con $ */
+//textos.js - Metodos de las cadenas y plantillas
+const escrito = "  retrato familiar  "; //con espacios de más
+const servicio = escrito.trim(); //quita espacios
+console.log(escrito.length, servicio.length); //cantidad de letras
+console.log(servicio.toLocaleUpperCase()); //Cambia a mayusculas
+console.log(servicio.includes("familiar")); //¿Contiene? = true
+console.log(servicio.slice(0, 7)); //de la letra 0 a la 6 = retrato
+console.log(`Servicio: ${servicio}`); //plantilla con ${ }

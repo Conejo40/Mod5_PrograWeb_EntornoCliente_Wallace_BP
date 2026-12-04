@@ -1,10 +1,10 @@
-// decision.js - if, else if y else
-const horas = 2;                      // duración de la sesión
-if (horas <= 1) {                     // ¿una hora o menos?
-console.log("Sesión corta");
-} else if (horas <= 3) {              // si no: ¿tres horas o menos?
-console.log("Sesión media");
-} else {                              // en cualquier otro caso
-console.log("Sesión larga");
+// decision - if, else if y else
+const horas = 2;
+if (horas <= 1) {
+  console.log("Sesion corta");
+} else if (horas <= 3) {
+  console.log("Sesion media");
+} else {
+  console.log("Sesion larga");
 }
-console.log("Fin de la decisión");    // se ejecuta siempre
+console.log("Fin de la decision");

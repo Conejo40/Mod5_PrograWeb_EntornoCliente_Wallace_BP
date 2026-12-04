@@ -1,6 +1,6 @@
-// depurar.js - Tiene un error: encuéntrelo con un punto de interrupción
-const precio = 45000;                         // Retrato individual
-const descuento = 10;                         // por ciento
-const rebaja = precio * descuento;            // revise este valor
-const total = precio - rebaja;                // ponga aquí el punto
-console.log("Total:", total);                 // ¿tiene sentido?
+//depurar.js - Tiene un error: encuentrelo con el punt ode interrupcion
+const precio = 45000;
+const descuento = 0.1;
+const rebaja = precio * descuento;
+const total = precio - rebaja;
+console.log("Total:", total);

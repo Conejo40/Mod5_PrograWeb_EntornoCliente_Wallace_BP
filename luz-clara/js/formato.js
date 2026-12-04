@@ -1,8 +1,7 @@
-/* formato.js - Numeros con formato CR */
-
-const precio = 45000;                                       /* Numero */
-console.log(precio.toLocaleString("es-CR"));                /* Separa los miles */
-const opciones = {style: "currency", currency: "CRC"};      /* Colones */
-const colones = new Intl.NumberFormat("es-CR", opciones);
-console.log(colones.format(precio));                        /* ₡ y decimales */
-console.log(colones.format(75000 * 1.13));                  /* Redondea solo */
+//formato.js - Nuemeros con formato de CR
+const precio = 45000; //numero
+console.log(precio.toLocaleString("es-CR")); //separa miles
+const opciones = { style: "currency", currency: "CRC" }; //colones
+const colones = new Intl.NumberFormat("es-CR", opciones); //se crea una vez, se usa muchas
+console.log(colones.format(precio)); // ¢ y decimales
+console.log(colones.format(75000 * 1.13)); //redondea solo

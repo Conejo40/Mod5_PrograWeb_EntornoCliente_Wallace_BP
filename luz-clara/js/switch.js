@@ -1,12 +1,14 @@
-// switch.js - Elegir entre varios casos
-const dia = "sábado";                           // día de la sesión
-switch (dia) {                                  // compara dia con cada case
-  case "sábado":
+//swtch.js - elegir entre varios casos
+const dia = "sabado";
+switch (dia) {
+  case "sabado":
     console.log("Tarifa de fin de semana");
-    break;                                      // sale del switch
-  case "domingo":
-    console.log("Estudio cerrado");
     break;
-  default:                                      // ningún case coincidió
+
+  case "domingo":
+    console.log("estudio cerrado");
+    break;
+
+  default:
     console.log("Tarifa normal");
 }

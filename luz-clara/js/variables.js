@@ -1,10 +1,10 @@
-/* Variables js let ppuede cambiar; const no cambia */
-const estudio = "Luz clara";        /* Constantes siempre igual */
-let citas = 3;                      /* Variables pueden cambiar */
-console.log(estudio, citas);        /* Mostrar los valores */
-citas = 4;                          /* Cambia el valor */
-console.log(estudio, citas);        /* Valor de las citas es 4 */
+//Variables js let puede cambiar; const no cambia
+const estudio = "Luz Clara..."; //constante siempre igual
+let citas = 3; //variable: puede cambiar
+console.log(estudio, citas); //mostrar los valores
+citas = 4; //citas cambia el valor
+console.log(estudio, citas); //valor de citas ahora es 4
 
 console.log(estudio);
-estudio = "Otro estudio";
+estudio = "otro estudio";
 console.log(estudio);
