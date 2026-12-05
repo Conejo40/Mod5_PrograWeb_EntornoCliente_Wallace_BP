@@ -6,7 +6,7 @@ class VistaGrupo {
     console.log(`${grupo.taller} - ${grupo.ocupados()} de 8`);
 
     /* muestra el nombre y las personas del taller */
-    grupo.forEach((g) => {console.log(`${g.nombre}: ${g.personas}`);});
+    grupo.lista.forEach((g) => {console.log(`${g.nombre}: ${g.personas}`);});
   }
 
   /* Metodo que muestra un console.error */
