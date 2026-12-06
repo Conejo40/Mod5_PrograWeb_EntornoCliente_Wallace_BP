@@ -15,7 +15,7 @@ class ControladorGrupo {
 
     /* no la acepta y muestra el mensaje: No hay cupo */
     if (!aceptada) {
-      this.vista.error("No hay cupo")
+      this.vista.error(`No hay cupo para ${nombre} (${personas})`)
     }
   }
 
