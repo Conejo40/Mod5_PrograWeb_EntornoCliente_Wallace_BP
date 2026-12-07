@@ -1,6 +1,6 @@
 // reservas.js - Arranque: une el modelo, la vista y el controlador
 const modelo = new Reservas(); //instancia del modelo.Parentesis vacios porque el constructor no recibe datos
-const vista = new VisitaReservas();
+const vista = new VistaReservas();
 const reservas = new ControladorReservas(modelo, vista); //instancia del controlador. Si recibe datos: dos objetos ya creados: modelo y vista
 
 reservas.reservar("Ana Rodriguez", "Familiar", 75000); //metodo del controlador, es la accion del usuario.
