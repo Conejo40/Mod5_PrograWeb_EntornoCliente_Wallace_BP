@@ -1,10 +1,51 @@
-/* distancia.js ¿A qué distancia estoy del estudio? contacto.html */
-
-/* Creamos un boton y un parrafo */
+// distancia.js - ¿A qué distancia estoy del estudio? contacto.html
+//creamos un boton y un parrafo
 const zonaUbicacion = document.getElementById("ubicacion");
-
-/* boton nuevo */
+//boton nuevo
 const botonDistancia = document.createElement("button");
 botonDistancia.type = "button";
+botonDistancia.className = "boton";
+botonDistancia.textContent = "¿A qué distancia estoy del estudio?";
+const textoDistancia = document.createElement("p");
+textoDistancia.className = "estimado";
+//para aparezcan en la pagina
+zonaUbicacion.append(botonDistancia, textoDistancia);
+//la ubicaciopn del estudio para calcular distancia
+let estudio = null; //{ lat, lng } del JSON
+fetch("data/servicios.json")
+  .then((respuesta) => respuesta.json())
+  .then((datos) => {
+    estudio = datos.ubicacion;
+  });
 
-botonDistancia =
+//distancia aproximada en km
+function kmEntre(a, b) {
+  const dLat = (a.lat - b.lat) * 111;
+  const dLng = (a.lng - b.lng) * 111;
+  return Math.sqrt(dLat * dLat + dLng * dLng);
+}
+
+//al hacer clic para preguntar solo cuando se pide
+botonDistancia.addEventListener("click", () => {
+  textoDistancia.textContent = "Buscando su ubicacion...";
+  //pedir ubicacion
+  navigator.geolocation.getCurrentPosition(
+    //funcion de exito, recibe la posicion.coords
+    (posicion) => {
+      const aqui = {
+        lat: posicion.coords.latitude,
+        lng: posicion.coords.longitude,
+      };
+      //calculo
+      const km = kmEntre(aqui, estudio).toFixed(1);
+      textoDistancia.textContent = `Está a unos ${km} km del estudio.`;
+      console.log(`Distancia: ${km} km`);
+    },
+    //funcion de error
+    (problema) => {
+      textoDistancia.textContent =
+        "No pudimos ubicarte. Revise el permiso o sin señal.";
+      console.log(`Error de ubicación: ${problema.mensaje}`);
+    },
+  );
+});
