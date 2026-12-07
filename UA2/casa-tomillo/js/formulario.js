@@ -12,9 +12,20 @@ const etiquetas = document.getElementsByTagName("input");
 console.log(`Campos <input> en la página: ${etiquetas.length}`);
 
 /* guardamos la info de #taller para acceder a sus hijos directos */
-const campos = document.querySelector("#taller");
+const campos = document.getElementById("taller");
 const talleres = campos.querySelectorAll("option")
-if (talleres.values !== talleres.values[0]) {
-  talleres.forEach((t) => {console.log(`value de una opcion: ${t.value}`);});
+/* talleres.forEach((t) => {
+  if (t.value !== "") {
+    console.log(`Talleres en la lista: ${t.length}`);
+    console.log(`Talleres en la lista: ${t.firstElementChild}`);
+  }
+}); */
+
+console.log(`Talleres en la lista: ${talleres.length - 1}`);
+for (const t of talleres) {
+  if (t.value !== "") {
+    /* console.log(`Talleres en la lista: ${t.}`); */
+    console.log(`Talleres en la lista: ${t.firstChild.textContent}`);
+    break;
+  }
 }
-console.log(talleres);
