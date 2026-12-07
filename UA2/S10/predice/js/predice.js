@@ -1,0 +1,1 @@
+/* predice.js - Ejercicio 5 (tarea) · ¿Qué muestra? */
