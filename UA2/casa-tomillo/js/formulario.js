@@ -13,15 +13,10 @@ console.log(`Campos <input> en la página: ${etiquetas.length}`);
 
 /* guardamos la info de #taller para acceder a sus hijos directos */
 const campos = document.getElementById("taller");
-const talleres = campos.querySelectorAll("option")
-/* talleres.forEach((t) => {
-  if (t.value !== "") {
-    console.log(`Talleres en la lista: ${t.length}`);
-    console.log(`Talleres en la lista: ${t.firstElementChild}`);
-  }
-}); */
+const talleres = campos.querySelectorAll("option");
 
 console.log(`Talleres en la lista: ${talleres.length - 1}`);
+
 for (const t of talleres) {
   if (t.value !== "") {
     /* console.log(`Talleres en la lista: ${t.}`); */
