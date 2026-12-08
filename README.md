@@ -677,14 +677,14 @@ body
 **¿Qué muestra?** (UA2/S10/predice: prediga y luego compruebe)
 
 | # | Código | Mi predicción | Comprobado |
-|---|------------------------------------------------------------|---|---|
-| 1 | `document.getElementById("titulo").textContent`            |  |  |
-| 2 | `document.getElementsByClassName("plato").length`          |  |  |
-| 3 | `document.querySelector(".plato").textContent`             |  |  |
-| 4 | `document.querySelectorAll("li")[1].textContent`           |  |  |
-| 5 | `document.getElementById("precio").parentElement.tagName`  |  |  |
-| 6 | `p.textContent (después del innerHTML)`                    |  |  |
-| 7 | `document.getElementById("precio") (después del innerHTML)`|  |  |
+|---|------------------------------------------------------------|-----------------|---|
+| 1 | `document.getElementById("titulo").textContent`            | Menú del día    | ✔ |
+| 2 | `document.getElementsByClassName("plato").length`          | 2               | ✔ |
+| 3 | `document.querySelector(".plato").textContent`             | Olla de carne   | ✔ |
+| 4 | `document.querySelectorAll("li")[1].textContent`           | Arroz con leche | ✔ |
+| 5 | `document.getElementById("precio").parentElement.tagName`  | p               | ✔ |
+| 6 | `p.textContent (después del innerHTML)`                    | Precio: ₡5 000  | ✔ |
+| 7 | `document.getElementById("precio") (después del innerHTML)`| null            | ✔ |
 
 **Autoevaluación**
 
