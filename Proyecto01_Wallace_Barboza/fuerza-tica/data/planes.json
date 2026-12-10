@@ -1,0 +1,21 @@
+{
+  "negocio": "Gimnasio Fuerza Tica",
+  "planes": [
+    { "codigo": "GY-01", "nombre": "Spinning mensual", "categoria": "cardio",
+      "precio": 18000, "disponible": true, "destacado": false },
+    { "codigo": "GY-02", "nombre": "Caminadora libre", "categoria": "cardio",
+      "precio": 12000, "disponible": true, "destacado": false },
+    { "codigo": "GY-03", "nombre": "Pesas libre", "categoria": "fuerza",
+      "precio": 15000, "disponible": true, "destacado": true },
+    { "codigo": "GY-04", "nombre": "Crossfit", "categoria": "fuerza",
+      "precio": 25000, "disponible": true, "destacado": false },
+    { "codigo": "GY-05", "nombre": "Entrenamiento funcional", "categoria": "fuerza",
+      "precio": 20000, "disponible": false, "destacado": false },
+    { "codigo": "GY-06", "nombre": "Zumba", "categoria": "baile",
+      "precio": 14000, "disponible": true, "destacado": false },
+    { "codigo": "GY-07", "nombre": "Salsa y merengue", "categoria": "baile",
+      "precio": 16000, "disponible": true, "destacado": false },
+    { "codigo": "GY-08", "nombre": "Baile urbano", "categoria": "baile",
+      "precio": 17000, "disponible": false, "destacado": false }
+  ]
+}
