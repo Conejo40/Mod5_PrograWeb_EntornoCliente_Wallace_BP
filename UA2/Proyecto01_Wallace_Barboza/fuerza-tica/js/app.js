@@ -1,9 +1,8 @@
-// app.js - Gimnasio Fuerza Tica (ESQUELETO DE APOYO)
-// Complete cada sección en orden. Las pistas dicen QUÉ hacer;
-// usted escribe el código.
-// Pruebe con Live Server y la consola (F12) después de cada sección.
+// app.js - Gimnasio Fuerza Tica
+// Lógica de la página: catálogo, filtro, formulario, historial y ubicación.
+// Necesita que registro.js (clase Registro) esté cargado antes.
 
-// ---------- Elementos de la página (YA ESTÁN LISTOS)
+// ---------- Elementos de la página
 const filtro = document.getElementById("filtro");
 const listaCatalogo = document.getElementById("lista-catalogo");
 const resumenCatalogo = document.getElementById("resumen-catalogo");
@@ -16,20 +15,19 @@ const estimado = document.getElementById("estimado");
 const enviar = document.getElementById("enviar");
 const listaRegistros = document.getElementById("lista-registros");
 const textoUbicacion = document.getElementById("texto-ubicacion");
+const botonUbicar = document.getElementById("ubicar");
 
 // ---------- Datos
 const CLAVE_REGISTROS = "fuerza-tica.registros";
 const CLAVE_UBICACION = "fuerza-tica.ubicacion";
-let catalogo = [];      // se llena con el JSON
+let catalogo = [];      // planes que vienen del JSON
 let registros = [];     // objetos Registro
 
 // Formato de colones: 18500 → "₡18 500"
 const colones = (n) => `₡${n.toLocaleString("es-CR")}`;
 
-// switch: devuelve el nombre visible de cada categoría
+// Devuelve el nombre visible de cada categoría (con switch)
 function nombreCategoria(categoria) {
-  // Pista: switch (categoria) {
-  //   case "cardio": return "Cardio"; … default: … }
   switch (categoria) {
     case "cardio":
       return "Cardio";
@@ -38,11 +36,13 @@ function nombreCategoria(categoria) {
     case "baile":
       return "Baile";
     default:
-      return "Otra categoria";
+      return "Otra";
   }
 }
 
-// ---------- 1. Catálogo
+// ---------- 1. Catálogo (R3 y R4)
+
+// Dibuja la lista de planes según el filtro y actualiza el resumen
 function mostrarCatalogo() {
   // a) elegidos = catalogo.filter(…) según filtro.value ("todos" o categoría)
   // b) destacado = catalogo.find(…) con x.destacado
@@ -54,239 +54,195 @@ function mostrarCatalogo() {
   // d) disponibles = elegidos.filter(…); suma con reduce; promedio redondeado
   // e) resumen: "N disponibles · promedio ₡X"
 
-  /* filtramos las opciones del catalogo segun la condicion  */
-  const elegidos = catalogo.filter((plan) => {
-    filtro.value === "todos" || plan.categoria === filtro.value
-  })
+  // Planes que se ven según el filtro
+  const categoriaElegida = filtro.value;
+  const elegidos = catalogo.filter(
+    (plan) => categoriaElegida === "todos" || plan.categoria === categoriaElegida
+  );
 
-  /* encontramos el plan destacado con find */
+  // Plan recomendado del catálogo
   const destacado = catalogo.find((plan) => plan.destacado);
 
-  /* vaciamos la lista para que no tenga errores */
+  // Crear un <li> por cada plan elegido
   listaCatalogo.innerHTML = "";
-
-  /* creamos un <li> por cada plan elegido */
   for (const plan of elegidos) {
-    /* creamos la etiqueta <li> */
     const li = document.createElement("li");
-
-    /* le agregamos el texto */
     li.textContent = `${plan.nombre} · ${nombreCategoria(plan.categoria)} · ${colones(plan.precio)}`;
 
-    /* si no esta disponible */
     if (!plan.disponible) {
-      /* le ponemos la clase "agotado" */
       li.classList.add("agotado");
-
-      /* le agramos el texto de agotado */
       li.textContent += " (agotado)";
     }
 
-    /* lo mismo con el paso anterior solo que con el destacado */
     if (plan === destacado) {
       li.classList.add("destacado");
-      /* se agrega al inicio */
-      listaCatalogo.prepend(li)
+      // el recomendado va de primero
+      listaCatalogo.prepend(li);   
     } else {
-      /* se agrega al final */
-      listaCatalogo.append(li)
+      listaCatalogo.append(li);
     }
-
-    /* calculos de los precios y promedio */
-    const disponibles = elegidos.filter((plan) => {plan.disponible});
-    const suma = disponibles.reduce((acumulado, plan) => acumulado + plan.precio, 0);
-    const promedio = disponibles.length > 0 ? Math.round(suma / disponibles.length) : 0;
-
-    /* resumen */
-    resumenCatalogo.textContent = `${disponibles.length} disponibles · promedio ${colones(promedio)}`;
   }
+
+  // Resumen de los disponibles que se ven: cantidad y promedio
+  const disponibles = elegidos.filter((plan) => plan.disponible);
+  const suma = disponibles.reduce((acumulado, plan) => acumulado + plan.precio, 0);
+  const promedio = disponibles.length > 0 ? Math.round(suma / disponibles.length) : 0;
+
+  // Texto del resumen
+  resumenCatalogo.textContent = `${disponibles.length} disponibles · promedio ${colones(promedio)}`;
 }
 
+// Llena el select del formulario con los planes disponibles
 function llenarSelect() {
   // Por cada disponible: crear <option> con value = codigo
   // y texto = nombre (precio)
 
-  /* vaciamos la lista */
   selItem.innerHTML = "";
   const disponibles = catalogo.filter((plan) => plan.disponible);
   for (const plan of disponibles) {
-    /* se crea una <option> por cada value disponible */
     const opcion = document.createElement("option");
-
-    /* le agragamos el texto a la opcion */
-    opcion.textContent = `${plan.nombre} (${colones(plan.precio)})`;
-
-    /* el codigo se convierte en el value */
     opcion.value = plan.codigo;
-
-    /* agregamos la opcion al html */
+    opcion.textContent = `${plan.nombre} (${colones(plan.precio)})`;
     selItem.append(opcion);
   }
 }
 
 // ---------- 2. Formulario
+
+// Crea un Registro con los datos que hay en el formulario
+// (devuelve null si todavía no hay un plan elegido)
 function registroDelFormulario() {
   // Buscar el item elegido con find (codigo === selItem.value)
   // return new Registro(nombre sin espacios, item, cantidad, extra.checked)
-
-  /* buscamos el item elegido */
-  const itemElegido = catalogo.find((servicio) =>
-    servicio.codigo === selItem.value
-  );
-
-  /* si aún no hay servicio seleccionado, devolvemos null para evitar errores */
+  const itemElegido = catalogo.find((plan) => plan.codigo === selItem.value);
   if (!itemElegido) {
     return null;
   }
-
-  /* trim elimina espacios sobrantes del nombre antes de crear la cita. */
-  return new Registro(
-    cliente.value.trim(),
-    itemElegido,
-    cantidad.value,
-    extra.checked
-  );
+  return new Registro(cliente.value.trim(), itemElegido, cantidad.value, extra.checked);
 }
 
+// Valida el formulario, marca errores, activa/desactiva el botón
+// y actualiza el total estimado
 function revisarFormulario() {
   // nombreOk: al menos 3 letras (trim) · cantidadOk: Number(cantidad) >= 1
   // classList.toggle("error", …) en el nombre si escribió algo muy corto
   // enviar.disabled = … (apagado si algo no está bien)
   // estimado: "Total estimado: ₡…" con registroDelFormulario().total()
 
-  /* validamos que todo el formmulario este bien */
-  const nombreLimpio = cliente.value.trim();
-  const nombreOk = nombreLimpio.length >= 3;
-
-  /* se evalua que la cantidad sea la correcta */
+  const nombre = cliente.value.trim();
+  const nombreOk = nombre.length >= 3;
   const cantidadOk = Number(cantidad.value) >= 1;
 
-  /* apaga el boton si los datos no son correctos */
-  enviar.disabled = !(nombreOk && cantidadOk && catalogo.length > 0 && selItem.value);
+  // En rojo solo si escribió algo, pero es muy corto
+  cliente.classList.toggle("error", nombre.length > 0 && !nombreOk);
 
-  /* evalua si el nombre es muy corto y da error */
-  cliente.classList.toggle("error", nombreLimpio.length > 0 && !nombreOk);
+  const registro = registroDelFormulario();
+  enviar.disabled = !(nombreOk && cantidadOk && registro);
+
+  const totalEstimado = registro && cantidadOk ? registro.total() : 0;
+  estimado.textContent = `Total estimado: ${colones(totalEstimado)}`;
 }
 
 // Pista: addEventListener "input" en cliente y cantidad;
 // "change" en item, extra y filtro
 
-/* se revisar el formulario cada vez que el usuario escribe el nombre o la cantidad */
+// Eventos: revisar en vivo al escribir o cambiar opciones
 cliente.addEventListener("input", revisarFormulario);
 cantidad.addEventListener("input", revisarFormulario);
-
-/* se ejecutan cuando cambian el servicio o el extra */
 selItem.addEventListener("change", revisarFormulario);
 extra.addEventListener("change", revisarFormulario);
-
-/* cuando pasa algo en el filtro de actualiza el catalogo */
 filtro.addEventListener("change", mostrarCatalogo);
 
-
 // ---------- 3. Historial
+
+// Dibuja la lista de inscripciones guardadas
 function mostrarRegistros() {
   // Vaciar la lista y crear un <li> por registro con r.resumen()
 
-  /* vaciamos la lista */
   listaRegistros.innerHTML = "";
-
   for (const registro of registros) {
-    /* creamos un <li> por cada registro */
-    const li = document.createElement(li);
-
-    /* agregamos el contenido del resumen a la etiqueta */
+    const li = document.createElement("li");
     li.textContent = registro.resumen();
-
-    /* agregamos el registro a la lista */
-    listaRegistros.append(elemento);
+    listaRegistros.append(li);
   }
 }
 
+// Guarda el vector de registros en localStorage
 function guardarRegistros() {
   // localStorage.setItem(CLAVE_REGISTROS, JSON.stringify(registros))
 
-  /* guarda los registros en el local storage */
   localStorage.setItem(CLAVE_REGISTROS, JSON.stringify(registros));
 }
 
+// Lee los registros guardados y los vuelve a crear como objetos Registro
 function cargarRegistros() {
   // getItem → si es null, salir · JSON.parse → map(…) a new Registro(…)
-  const datosGuardados = localStorage.getItem(CLAVE_REGISTROS);
-  if (datosGuardados === null) {
-    registros = [];
+
+  const texto = localStorage.getItem(CLAVE_REGISTROS);
+  if (texto === null) {
     return;
   }
-
-  /* lo hacemos en un try catch por si hay algun error al cargar los datos */
-  try {
-    const datos = JSON.parse(datosGuardados);
-    registros = datos.map((dato) => 
-      new Registro(
-        dato.cliente,
-        dato.item,
-        dato.cantidad, 
-        dato.extra, 
-        dato.fecha
-      )
-      );
-  } catch (error) {
-    /* atrapamos el error para que la pagina siga trabajando  */
-    console.error("Ha occurido un error al cargar los datos", error);
-    
-    /* se vacia la lista de registros */
-    registros = [];
-  }
+  const datos = JSON.parse(texto);
+  registros = datos.map(
+    (d) => new Registro(d.cliente, d.item, d.cantidad, d.extra, d.fecha)
+  );
 }
 
 // Pista: evento "submit" del formulario: preventDefault, crear, push,
 // guardar, mostrar, reset y revisarFormulario()
 
-/* usamos el evento "submit" para evitar recargar la pagina y que se realice la inscripcion */
-enviar.addEventListener("submit", (evento) => {
-  /* este evita que se haga la accion predefinida (recargar la pagina) */
+// Al enviar: crear la inscripción, guardarla, mostrarla y limpiar
+formulario.addEventListener("submit", (evento) => {
   evento.preventDefault();
-
-  /* revisamos que todo la informacion este bien */
-  revisarFormulario();
-  if (enviar.disabled) {
+  const nuevo = registroDelFormulario();
+  if (!nuevo || enviar.disabled) {
     return;
   }
-
-  /* creamos el nuevo objeto */
-  const nuevoRegistro = registroDelFormulario();
-
-  /* con push agregamos el nuevo registro al final del arreglo */
-  registros.push(nuevoRegistro);
-
-  /* guardamos y mostramo los registos */
+  registros.push(nuevo);
   guardarRegistros();
   mostrarRegistros();
-
-  /* usamos el reset para devolvel el formulario como estaba */
   formulario.reset();
-
-  /* por ultimo hacemos una reviso de estado */
-  revisarFormulario();
-})
+  revisarFormulario();   // el botón vuelve a quedar deshabilitado
+});
 
 // ---------- 4. Geolocalización
+
+// Muestra una ubicación guardada (lat, lng, fecha)
 function mostrarUbicacion(u) {
   // "Ubicación guardada: lat, lng · fecha"
-  /* la fecha */
-  const fechaFormateada = new Date(ubicacion.fecha).toLocaleString("es-CR");
 
-  /* la ubicacion */
-  textoUbicacion.textContent = `Ubicación guardada: ${ubicacion.lat}, ${ubicacion.lng} · ${fechaFormateada}`;
+  const fechaTexto = new Date(u.fecha).toLocaleString("es-CR");
+  textoUbicacion.textContent = `Ubicación guardada: ${u.lat}, ${u.lng} · ${fechaTexto}`;
 }
 
 // Pista: click en #ubicar: revisar "geolocation" in navigator,
 // getCurrentPosition(éxito, error). En el éxito: objeto { lat, lng, fecha },
 // setItem con JSON.stringify y mostrarUbicacion. En el error: el mensaje.
 
-/*  */
+// Al hacer clic: pedir la ubicación y guardarla
 botonUbicar.addEventListener("click", () => {
+  if (!("geolocation" in navigator)) {
+    textoUbicacion.textContent = "Este navegador no permite obtener la ubicación.";
+    return;
+  }
 
-})
+  navigator.geolocation.getCurrentPosition(
+    // Éxito: guardar con 4 decimales y la fecha actual
+    (posicion) => {
+      const ubicacion = {
+        lat: Number(posicion.coords.latitude.toFixed(4)),
+        lng: Number(posicion.coords.longitude.toFixed(4)),
+        fecha: new Date().toISOString(),
+      };
+      localStorage.setItem(CLAVE_UBICACION, JSON.stringify(ubicacion));
+      mostrarUbicacion(ubicacion);
+    },
+    // Error: mostrar el mensaje
+    (error) => {
+      textoUbicacion.textContent = `No se pudo ubicar: ${error.message}`;
+    }
+  );
+});
 
 // ---------- Inicio
 // a) Si hay ubicación guardada, mostrarla
@@ -294,3 +250,27 @@ botonUbicar.addEventListener("click", () => {
 // c) fetch("data/planes.json") → respuesta.json() →
 //    catalogo = datos.planes;
 //    mostrarCatalogo(); llenarSelect(); revisarFormulario();
+
+// Si hay ubicación guardada, mostrarla
+const ubicacionGuardada = localStorage.getItem(CLAVE_UBICACION);
+if (ubicacionGuardada !== null) {
+  mostrarUbicacion(JSON.parse(ubicacionGuardada));
+}
+
+// Historial guardado
+cargarRegistros();
+mostrarRegistros();
+
+// Catálogo desde el JSON
+fetch("data/planes.json")
+  .then((respuesta) => respuesta.json())
+  .then((datos) => {
+    catalogo = datos.planes;
+    mostrarCatalogo();
+    llenarSelect();
+    revisarFormulario();
+  })
+  .catch((error) => {
+    resumenCatalogo.textContent = "No se pudieron cargar los planes.";
+    console.error(error);
+  });

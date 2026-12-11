@@ -31,7 +31,7 @@ class Registro {
     // si no, 0
 
     if (this.cantidad >= CANTIDAD_DESCUENTO) {
-      return Math.round(this.subtotal * PORCENTAJE_DESCUENTO / 100);
+      return Math.round(this.subtotal() * PORCENTAJE_DESCUENTO / 100);
     }
 
     return 0;
@@ -40,7 +40,7 @@ class Registro {
   total() {
     // subtotal - descuento + (PRECIO_EXTRA si extra es true; si no, 0)
     const costoExtra = this.extra ? PRECIO_EXTRA : 0;
-    return this.subtotal - this.descuento() + costoExtra;
+    return this.subtotal() - this.descuento() + costoExtra;
   }
 
   resumen() {
